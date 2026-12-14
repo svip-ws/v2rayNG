@@ -1,0 +1,124 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.StatusBarView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:DataType="vms:StatusBarViewModel"
+    Design.DataContext="{x:Static dd:DesignData.StatusBar}"
+    mc:Ignorable="d">
+    <Border
+        Margin="20,0,20,16"
+        Padding="14,8"
+        Background="{DynamicResource SemiColorBackground1}"
+        BorderBrush="{DynamicResource SemiColorBorder}"
+        BorderThickness="1"
+        BoxShadow="0 8 24 -12 #2E39C5BB"
+        CornerRadius="14">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+            <StackPanel
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="12">
+                <Border
+                    Width="9"
+                    Height="9"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource SemiColorPrimary}"
+                    CornerRadius="5" />
+
+                <StackPanel VerticalAlignment="Center" Spacing="1">
+                    <TextBlock
+                        x:Name="txtInboundDisplay"
+                        FontSize="11.5"
+                        Foreground="{DynamicResource SemiColorText2}" />
+                    <TextBlock
+                        x:Name="txtInboundLanDisplay"
+                        FontSize="11.5"
+                        Foreground="{DynamicResource SemiColorText3}" />
+                </StackPanel>
+
+                <Border
+                    Width="1"
+                    Height="22"
+                    Background="{DynamicResource SemiColorBorder}" />
+
+                <StackPanel
+                    x:Name="spEnableTun"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,0,6,0"
+                        VerticalAlignment="Center"
+                        FontSize="11.5"
+                        Foreground="{DynamicResource SemiColorText2}"
+                        Text="{x:Static resx:ResUI.TbEnableTunAs}" />
+                    <ToggleSwitch
+                        x:Name="togEnableTun"
+                        HorizontalAlignment="Center"
+                        Theme="{DynamicResource SimpleToggleSwitch}" />
+                </StackPanel>
+
+                <ComboBox
+                    x:Name="cmbSystemProxy"
+                    Width="150"
+                    VerticalAlignment="Center"
+                    FontSize="12"
+                    ToolTip.Tip="{x:Static resx:ResUI.menuSystemproxy}">
+                    <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyClear}" />
+                    <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxySet}" />
+                    <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyNothing}" />
+                    <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyPac}" />
+                </ComboBox>
+
+                <ComboBox
+                    x:Name="cmbRoutings2"
+                    Width="150"
+                    VerticalAlignment="Center"
+                    DisplayMemberBinding="{Binding Remarks}"
+                    FontSize="12"
+                    ItemsSource="{Binding RoutingItems}"
+                    ToolTip.Tip="{x:Static resx:ResUI.menuRouting}" />
+            </StackPanel>
+
+            <StackPanel
+                Grid.Column="1"
+                Margin="18,0"
+                VerticalAlignment="Center"
+                Spacing="1">
+                <TextBlock
+                    x:Name="txtRunningServerDisplay"
+                    FontSize="11.5"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource SemiColorText0}"
+                    TextTrimming="CharacterEllipsis" />
+                <TextBlock
+                    x:Name="txtRunningInfoDisplay"
+                    FontSize="11.5"
+                    Foreground="{DynamicResource SemiColorText3}"
+                    TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+
+            <StackPanel
+                Grid.Column="2"
+                VerticalAlignment="Center"
+                Spacing="1">
+                <TextBlock
+                    x:Name="txtSpeedProxyDisplay"
+                    HorizontalAlignment="Right"
+                    FontSize="11.5"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource SemiColorText2}" />
+                <TextBlock
+                    x:Name="txtSpeedDirectDisplay"
+                    HorizontalAlignment="Right"
+                    FontSize="11.5"
+                    Foreground="{DynamicResource SemiColorText3}" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,96 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+        自定义主题层：初音未来配色（初音绿 #39C5BB + 薄荷白）。
+        覆盖 Semi.Avalonia 的设计令牌与常用派生颜色，不改动控件模板。
+        Light / Dark 两套字典分别定义，SemiTheme 的其他变体会按 InheritVariant 回退。
+    -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <!--  主色：初音绿  -->
+            <SolidColorBrush x:Key="SemiColorPrimary" Color="#39C5BB" />
+            <SolidColorBrush x:Key="SemiColorPrimaryPointerover" Color="#5DD6CD" />
+            <SolidColorBrush x:Key="SemiColorPrimaryActive" Color="#2AA79E" />
+            <SolidColorBrush x:Key="SemiColorPrimaryDisabled" Color="#BFEDE9" />
+            <SolidColorBrush x:Key="SemiColorPrimaryLight" Color="#E4FAF8" />
+            <SolidColorBrush x:Key="SemiColorPrimaryLightPointerover" Color="#D3F6F2" />
+            <SolidColorBrush x:Key="SemiColorPrimaryLightActive" Color="#C1F1EC" />
+            <SolidColorBrush x:Key="SemiColorFocusBorder" Color="#39C5BB" />
+            <SolidColorBrush x:Key="SemiColorLink" Color="#FF5C9E" />
+            <SolidColorBrush x:Key="SemiColorLinkPointerover" Color="#FF86B4" />
+            <SolidColorBrush x:Key="SemiColorLinkActive" Color="#E84A8B" />
+            <SolidColorBrush x:Key="SemiColorLinkVisited" Color="#FF5C9E" />
+
+            <!--  背景与描边：薄荷冷调  -->
+            <SolidColorBrush x:Key="SemiColorBackground0" Color="#F1FBFA" />
+            <SolidColorBrush x:Key="SemiColorBackground1" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="SemiColorBackground2" Color="#EDF9F7" />
+            <SolidColorBrush x:Key="SemiColorBackground3" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="SemiColorBackground4" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="SemiColorBorder" Color="#D5EFEC" />
+            <SolidColorBrush x:Key="SemiColorNavBackground" Color="#FFFFFF" />
+
+            <!--  控件派生色（Semi 内部以 StaticResource 定义，需要同步覆盖）  -->
+            <SolidColorBrush x:Key="ButtonDefaultPrimaryForeground" Color="#17A398" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryBackground" Color="#39C5BB" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryPointeroverBackground" Color="#5DD6CD" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryPressedBackground" Color="#2AA79E" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryBorderBrush" Color="#39C5BB" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryPointeroverBorderBrush" Color="#5DD6CD" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryPressedBorderBrush" Color="#2AA79E" />
+            <SolidColorBrush x:Key="TabItemLinePipeSelectedBackground" Color="#39C5BB" />
+            <SolidColorBrush x:Key="TabItemLineHeaderSelectedBackground" Color="#E4FAF8" />
+            <SolidColorBrush x:Key="TabItemButtonHeaderSelectedForeground" Color="#17A398" />
+            <SolidColorBrush x:Key="TabItemButtonHeaderSelectedBackground" Color="#E4FAF8" />
+            <SolidColorBrush x:Key="TabItemIconSelectedForeground" Color="#17A398" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+            <!--  主色：初音绿（暗色提亮）  -->
+            <SolidColorBrush x:Key="SemiColorPrimary" Color="#4FD8CF" />
+            <SolidColorBrush x:Key="SemiColorPrimaryPointerover" Color="#6FE3DB" />
+            <SolidColorBrush x:Key="SemiColorPrimaryActive" Color="#3BBDB4" />
+            <SolidColorBrush x:Key="SemiColorPrimaryDisabled" Color="#255653" />
+            <SolidColorBrush x:Key="SemiColorPrimaryLight" Color="#123B3A" />
+            <SolidColorBrush x:Key="SemiColorPrimaryLightPointerover" Color="#174846" />
+            <SolidColorBrush x:Key="SemiColorPrimaryLightActive" Color="#1C5552" />
+            <SolidColorBrush x:Key="SemiColorFocusBorder" Color="#4FD8CF" />
+            <SolidColorBrush x:Key="SemiColorLink" Color="#FF7DAF" />
+            <SolidColorBrush x:Key="SemiColorLinkPointerover" Color="#FF9CC1" />
+            <SolidColorBrush x:Key="SemiColorLinkActive" Color="#F0629A" />
+            <SolidColorBrush x:Key="SemiColorLinkVisited" Color="#FF7DAF" />
+
+            <!--  背景与描边：深青灰分层  -->
+            <SolidColorBrush x:Key="SemiColorBackground0" Color="#0F191C" />
+            <SolidColorBrush x:Key="SemiColorBackground1" Color="#162326" />
+            <SolidColorBrush x:Key="SemiColorBackground2" Color="#1C2C30" />
+            <SolidColorBrush x:Key="SemiColorBackground3" Color="#22363A" />
+            <SolidColorBrush x:Key="SemiColorBackground4" Color="#283F44" />
+            <SolidColorBrush x:Key="SemiColorBorder" Color="#274247" />
+            <SolidColorBrush x:Key="SemiColorNavBackground" Color="#162326" />
+
+            <!--  控件派生色  -->
+            <SolidColorBrush x:Key="ButtonDefaultPrimaryForeground" Color="#4FD8CF" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryBackground" Color="#39C5BB" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryPointeroverBackground" Color="#4FD8CF" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryPressedBackground" Color="#2AA79E" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryBorderBrush" Color="#39C5BB" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryPointeroverBorderBrush" Color="#4FD8CF" />
+            <SolidColorBrush x:Key="ButtonSolidPrimaryPressedBorderBrush" Color="#2AA79E" />
+            <SolidColorBrush x:Key="TabItemLinePipeSelectedBackground" Color="#4FD8CF" />
+            <SolidColorBrush x:Key="TabItemLineHeaderSelectedBackground" Color="#123B3A" />
+            <SolidColorBrush x:Key="TabItemButtonHeaderSelectedForeground" Color="#4FD8CF" />
+            <SolidColorBrush x:Key="TabItemButtonHeaderSelectedBackground" Color="#123B3A" />
+            <SolidColorBrush x:Key="TabItemIconSelectedForeground" Color="#4FD8CF" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!--  更圆润的圆角令牌  -->
+    <CornerRadius x:Key="SemiBorderRadiusExtraSmall">2</CornerRadius>
+    <CornerRadius x:Key="SemiBorderRadiusSmall">4</CornerRadius>
+    <CornerRadius x:Key="SemiBorderRadiusMedium">8</CornerRadius>
+    <CornerRadius x:Key="SemiBorderRadiusLarge">14</CornerRadius>
+    <x:Double x:Key="SemiBorderRadiusSpacingExtraSmall">2</x:Double>
+    <x:Double x:Key="SemiBorderRadiusSpacingSmall">4</x:Double>
+    <x:Double x:Key="SemiBorderRadiusSpacingMedium">8</x:Double>
+    <x:Double x:Key="SemiBorderRadiusSpacingLarge">14</x:Double>
+</ResourceDictionary>

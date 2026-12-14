@@ -1,0 +1,405 @@
+﻿<Window
+    x:Class="v2rayN.Desktop.Views.MainWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:dialogHost="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="MikuLink"
+    Width="1180"
+    Height="740"
+    MinWidth="900"
+    MinHeight="560"
+    x:DataType="vms:MainWindowViewModel"
+    Background="{DynamicResource SemiColorBackground0}"
+    Design.DataContext="{x:Static dd:DesignData.MainWindow}"
+    Icon="/Assets/NotifyIcon1.ico"
+    ShowInTaskbar="True"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <StreamGeometry x:Key="NavServers">M3 5h18v3H3z M3 10.5h18v3H3z M3 16h18v3H3z</StreamGeometry>
+        <StreamGeometry x:Key="NavSub">M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z</StreamGeometry>
+        <StreamGeometry x:Key="NavSetting">M4 9h3v12H4z M10.5 3h3v18h-3z M17 9h3v12h-3z</StreamGeometry>
+        <StreamGeometry x:Key="NavHelp">M11.25 3h1.5v9h-1.5z M11.25 14.5h1.5v3.5h-1.5z</StreamGeometry>
+        <StreamGeometry x:Key="NavReload">M13 2L4 14h6l-2 8 9-12h-6l2-8z</StreamGeometry>
+        <StreamGeometry x:Key="NavPromo">M12 2l3 6.2 6.8.9-5 4.7 1.3 6.7-6.1-3.3-6.1 3.3 1.3-6.7-5-4.7 6.8-.9z</StreamGeometry>
+        <StreamGeometry x:Key="NavExit">F0 M12 2.2a9.8 9.8 0 1 0 9.8 9.8A9.8 9.8 0 0 0 12 2.2z M12 4.4a7.6 7.6 0 1 1-7.6 7.6A7.6 7.6 0 0 1 12 4.4z M11 3.2h2v8h-2z</StreamGeometry>
+        <StreamGeometry x:Key="NavChevron">M9.4 5.4L8 6.8 13.2 12 8 17.2l1.4 1.4L16 12z</StreamGeometry>
+    </Window.Resources>
+
+    <dialogHost:DialogHost CloseOnClickAway="True" DisableOpeningAnimation="True">
+        <Grid ColumnDefinitions="218,*">
+
+            <!--  ══════════ 左侧导航栏  ══════════  -->
+            <Border
+                Grid.Column="0"
+                Background="{DynamicResource SemiColorBackground1}"
+                BorderBrush="{DynamicResource SemiColorBorder}"
+                BorderThickness="0,0,1,0">
+                <DockPanel>
+                    <StackPanel
+                        Margin="20,20,20,16"
+                        DockPanel.Dock="Top"
+                        Orientation="Horizontal"
+                        Spacing="12">
+                        <Border
+                            Width="46"
+                            Height="46"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource SemiColorPrimaryLight}"
+                            BorderBrush="{DynamicResource SemiColorPrimary}"
+                            BorderThickness="2"
+                            ClipToBounds="True"
+                            CornerRadius="16">
+                            <Image Source="avares://v2rayN/Assets/brand.png" Stretch="UniformToFill" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock
+                                FontSize="17"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource SemiColorText0}"
+                                Text="MikuLink" />
+                            <TextBlock
+                                FontSize="8.5"
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource SemiColorText3}"
+                                LetterSpacing="1.6"
+                                Text="NETWORK CONSOLE" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border
+                        Height="2"
+                        Margin="20,0,20,14"
+                        DockPanel.Dock="Top">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                                <GradientStop Offset="0" Color="#0039C5BB" />
+                                <GradientStop Offset="0.55" Color="#9939C5BB" />
+                                <GradientStop Offset="1" Color="#00FF5C9E" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+
+                    <TextBlock
+                        Margin="20,0,20,16"
+                        DockPanel.Dock="Bottom"
+                        FontSize="10"
+                        Foreground="{DynamicResource SemiColorText3}"
+                        Text="Built with Avalonia · .NET 10" />
+
+                    <ScrollViewer Margin="10,2,10,8">
+                        <StackPanel Spacing="2">
+
+                            <!--  配置项  -->
+                            <Button Classes="NavItem">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel
+                                        Grid.Column="0"
+                                        Margin="12,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="10">
+                                        <PathIcon Data="{StaticResource NavServers}" />
+                                        <TextBlock Text="{x:Static resx:ResUI.menuServers}" />
+                                    </StackPanel>
+                                    <PathIcon
+                                        Grid.Column="1"
+                                        Margin="0,0,10,0"
+                                        Data="{StaticResource NavChevron}" />
+                                </Grid>
+                                <Button.Flyout>
+                                    <MenuFlyout Placement="Right">
+                                        <MenuItem
+                                            x:Name="menuAddServerViaClipboard"
+                                            Header="{x:Static resx:ResUI.menuAddServerViaClipboard}"
+                                            InputGesture="Ctrl+V" />
+                                        <MenuItem
+                                            x:Name="menuAddServerViaScan"
+                                            Header="{x:Static resx:ResUI.menuAddServerViaScan}"
+                                            InputGesture="Ctrl+S" />
+                                        <MenuItem x:Name="menuAddServerViaImage" Header="{x:Static resx:ResUI.menuAddServerViaImage}" />
+                                        <Separator />
+                                        <MenuItem x:Name="menuAddCustomServer" Header="{x:Static resx:ResUI.menuAddCustomServer}" />
+                                        <MenuItem x:Name="menuAddPolicyGroupServer" Header="{x:Static resx:ResUI.menuAddPolicyGroupServer}" />
+                                        <MenuItem x:Name="menuAddProxyChainServer" Header="{x:Static resx:ResUI.menuAddProxyChainServer}" />
+                                        <MenuItem x:Name="menuAddCustomOutboundServer" Header="{x:Static resx:ResUI.menuAddCustomOutboundServer}" />
+                                        <Separator />
+                                        <MenuItem x:Name="menuAddVmessServer" Header="{x:Static resx:ResUI.menuAddVmessServer}" />
+                                        <MenuItem x:Name="menuAddVlessServer" Header="{x:Static resx:ResUI.menuAddVlessServer}" />
+                                        <MenuItem x:Name="menuAddShadowsocksServer" Header="{x:Static resx:ResUI.menuAddShadowsocksServer}" />
+                                        <MenuItem x:Name="menuAddTrojanServer" Header="{x:Static resx:ResUI.menuAddTrojanServer}" />
+                                        <MenuItem x:Name="menuAddHysteria2Server" Header="{x:Static resx:ResUI.menuAddHysteria2Server}" />
+                                        <MenuItem x:Name="menuAddWireguardServer" Header="{x:Static resx:ResUI.menuAddWireguardServer}" />
+                                        <MenuItem x:Name="menuAddMasqueServer" Header="{x:Static resx:ResUI.menuAddMasqueServer}" />
+                                        <MenuItem x:Name="menuAddSocksServer" Header="{x:Static resx:ResUI.menuAddSocksServer}" />
+                                        <MenuItem x:Name="menuAddHttpServer" Header="{x:Static resx:ResUI.menuAddHttpServer}" />
+                                        <Separator />
+                                        <MenuItem x:Name="menuAddTuicServer" Header="{x:Static resx:ResUI.menuAddTuicServer}" />
+                                        <MenuItem x:Name="menuAddAnytlsServer" Header="{x:Static resx:ResUI.menuAddAnytlsServer}" />
+                                        <MenuItem x:Name="menuAddNaiveServer" Header="{x:Static resx:ResUI.menuAddNaiveServer}" />
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+
+                            <!--  订阅分组  -->
+                            <Button Classes="NavItem">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel
+                                        Grid.Column="0"
+                                        Margin="12,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="10">
+                                        <PathIcon Data="{StaticResource NavSub}" />
+                                        <TextBlock Text="{x:Static resx:ResUI.menuSubscription}" />
+                                    </StackPanel>
+                                    <PathIcon
+                                        Grid.Column="1"
+                                        Margin="0,0,10,0"
+                                        Data="{StaticResource NavChevron}" />
+                                </Grid>
+                                <Button.Flyout>
+                                    <MenuFlyout Placement="Right">
+                                        <MenuItem x:Name="menuSubSetting" Header="{x:Static resx:ResUI.menuSubSetting}" />
+                                        <Separator />
+                                        <MenuItem x:Name="menuSubUpdate" Header="{x:Static resx:ResUI.menuSubUpdate}" />
+                                        <MenuItem x:Name="menuSubUpdateViaProxy" Header="{x:Static resx:ResUI.menuSubUpdateViaProxy}" />
+                                        <MenuItem x:Name="menuSubGroupUpdate" Header="{x:Static resx:ResUI.menuSubGroupUpdate}" />
+                                        <MenuItem x:Name="menuSubGroupUpdateViaProxy" Header="{x:Static resx:ResUI.menuSubGroupUpdateViaProxy}" />
+                                        <Separator />
+                                        <MenuItem x:Name="menuSubscriptionWorkflow" Header="{x:Static resx:ResUI.LvSubscriptionWorkflow}" />
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+
+                            <!--  设置  -->
+                            <Button Classes="NavItem">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel
+                                        Grid.Column="0"
+                                        Margin="12,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="10">
+                                        <PathIcon Data="{StaticResource NavSetting}" />
+                                        <TextBlock Text="{x:Static resx:ResUI.menuSetting}" />
+                                    </StackPanel>
+                                    <PathIcon
+                                        Grid.Column="1"
+                                        Margin="0,0,10,0"
+                                        Data="{StaticResource NavChevron}" />
+                                </Grid>
+                                <Button.Flyout>
+                                    <MenuFlyout Placement="Right">
+                                        <MenuItem x:Name="menuOptionSetting" Header="{x:Static resx:ResUI.menuOptionSetting}" />
+                                        <MenuItem x:Name="menuRoutingSetting" Header="{x:Static resx:ResUI.menuRoutingSetting}" />
+                                        <MenuItem x:Name="menuDNSSetting" Header="{x:Static resx:ResUI.menuDNSSetting}" />
+                                        <MenuItem x:Name="menuFullConfigTemplate" Header="{x:Static resx:ResUI.menuFullConfigTemplate}" />
+                                        <MenuItem
+                                            x:Name="menuGlobalHotkeySetting"
+                                            Header="{x:Static resx:ResUI.menuGlobalHotkeySetting}"
+                                            IsVisible="{Binding BlIsWindows}" />
+                                        <Separator />
+                                        <MenuItem
+                                            x:Name="menuRebootAsAdmin"
+                                            Header="{x:Static resx:ResUI.menuRebootAsAdmin}"
+                                            IsVisible="{Binding BlIsWindows}" />
+                                        <MenuItem
+                                            x:Name="menuSettingsSetUWP"
+                                            Header="{x:Static resx:ResUI.TbSettingsSetUWP}"
+                                            IsVisible="{Binding BlIsWindows}" />
+                                        <MenuItem x:Name="menuClearServerStatistics" Header="{x:Static resx:ResUI.menuClearServerStatistics}" />
+                                        <Separator />
+                                        <MenuItem Header="{x:Static resx:ResUI.menuRegionalPresets}">
+                                            <MenuItem x:Name="menuRegionalPresetsDefault" Header="{x:Static resx:ResUI.menuRegionalPresetsDefault}" />
+                                            <MenuItem x:Name="menuRegionalPresetsRussia" Header="{x:Static resx:ResUI.menuRegionalPresetsRussia}" />
+                                            <MenuItem x:Name="menuRegionalPresetsIran" Header="{x:Static resx:ResUI.menuRegionalPresetsIran}" />
+                                        </MenuItem>
+                                        <MenuItem x:Name="menuBackupAndRestore" Header="{x:Static resx:ResUI.menuBackupAndRestore}" />
+                                        <MenuItem x:Name="menuOpenTheFileLocation" Header="{x:Static resx:ResUI.menuOpenTheFileLocation}" />
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+
+                            <!--  帮助  -->
+                            <Button Classes="NavItem">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel
+                                        Grid.Column="0"
+                                        Margin="12,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="10">
+                                        <PathIcon Data="{StaticResource NavHelp}" />
+                                        <TextBlock Text="{x:Static resx:ResUI.menuHelp}" />
+                                    </StackPanel>
+                                    <PathIcon
+                                        Grid.Column="1"
+                                        Margin="0,0,10,0"
+                                        Data="{StaticResource NavChevron}" />
+                                </Grid>
+                                <Button.Flyout>
+                                    <Flyout Placement="Right" ShowMode="Standard">
+                                        <Menu x:Name="menuHelp">
+                                            <MenuItem x:Name="menuCheckUpdate" Header="{x:Static resx:ResUI.menuCheckUpdate}" />
+                                            <Separator />
+                                        </Menu>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+
+                            <!--  ── 动作区 ──  -->
+                            <Separator Margin="10,8" />
+
+                            <!--  重启服务  -->
+                            <Button x:Name="menuReload" Classes="NavItem">
+                                <StackPanel
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="10">
+                                    <PathIcon Data="{StaticResource NavReload}" />
+                                    <TextBlock Text="{x:Static resx:ResUI.menuReload}" />
+                                </StackPanel>
+                            </Button>
+
+                            <!--  推广  -->
+                            <Button x:Name="menuPromotion" Classes="NavItem">
+                                <StackPanel
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="10">
+                                    <PathIcon Data="{StaticResource NavPromo}" />
+                                    <TextBlock Text="{x:Static resx:ResUI.menuPromotion}" />
+                                </StackPanel>
+                            </Button>
+
+                            <!--  退出  -->
+                            <Button x:Name="menuClose" Classes="NavItem">
+                                <StackPanel
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="10">
+                                    <PathIcon Data="{StaticResource NavExit}" />
+                                    <TextBlock Text="{x:Static resx:ResUI.menuExit}" />
+                                </StackPanel>
+                            </Button>
+
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!--  ══════════ 主内容区  ══════════  -->
+            <Grid
+                Grid.Column="1"
+                RowDefinitions="Auto,*,Auto">
+
+                <!--  顶部：上下文标题 + 更新按钮 + 主题切换  -->
+                <Grid
+                    Grid.Row="0"
+                    Margin="20,14,20,6"
+                    ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel
+                        Grid.Column="0"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="10">
+                        <Ellipse
+                            Width="7"
+                            Height="7"
+                            Fill="{DynamicResource SemiColorPrimary}" />
+                        <TextBlock
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource SemiColorText1}"
+                            Text="控制台" />
+                        <TextBlock
+                            FontSize="9"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource SemiColorText3}"
+                            LetterSpacing="2.4"
+                            Text="CONSOLE" />
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="10">
+                        <Button
+                            x:Name="btnNewUpdate"
+                            Padding="14,7"
+                            Classes="Primary"
+                            Content="{x:Static resx:ResUI.menuNewUpdate}"
+                            CornerRadius="9"
+                            FontSize="12"
+                            FontWeight="SemiBold"
+                            IsVisible="False" />
+                        <ContentControl x:Name="conTheme" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  工作区：节点卡片 + 右侧面板  -->
+                <Grid Grid.Row="1" Margin="20,6,20,6">
+                    <Grid
+                        x:Name="gridMain"
+                        ColumnDefinitions="1*,10,1*"
+                        IsVisible="False">
+                        <ContentControl x:Name="tabProfiles" Grid.Column="0" />
+                        <GridSplitter
+                            x:Name="gridSplitter"
+                            Grid.Column="1"
+                            HorizontalAlignment="Stretch" />
+                        <DockPanel x:Name="tabDockPanel" Grid.Column="2">
+                            <Border
+                                Margin="4,0,4,10"
+                                Padding="4"
+                                Background="{DynamicResource SemiColorBackground0}"
+                                CornerRadius="11"
+                                DockPanel.Dock="Top">
+                                <TabStrip x:Name="tabStripH">
+                                    <TabStrip.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </TabStrip.ItemsPanel>
+                                </TabStrip>
+                            </Border>
+                            <TabStrip
+                                x:Name="tabStripV"
+                                Margin="0,4,10,4"
+                                DockPanel.Dock="Left"
+                                IsVisible="False">
+                                <TabStrip.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Vertical" />
+                                    </ItemsPanelTemplate>
+                                </TabStrip.ItemsPanel>
+                            </TabStrip>
+                            <Border
+                                Background="{DynamicResource SemiColorBackground1}"
+                                BorderBrush="{DynamicResource SemiColorBorder}"
+                                BorderThickness="1"
+                                BoxShadow="0 12 30 -10 #3339C5BB"
+                                ClipToBounds="True"
+                                CornerRadius="16">
+                                <ContentControl x:Name="tabContent" />
+                            </Border>
+                        </DockPanel>
+                    </Grid>
+                </Grid>
+
+                <!--  底部状态栏  -->
+                <ContentControl Grid.Row="2" x:Name="contentStatusBarView" />
+            </Grid>
+        </Grid>
+    </dialogHost:DialogHost>
+</Window>
