@@ -8,7 +8,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
-    Title="MikuLink"
+    Title="WS-VPN"
     Width="1180"
     Height="740"
     MinWidth="900"
@@ -62,7 +62,7 @@
                                 FontSize="17"
                                 FontWeight="Bold"
                                 Foreground="{DynamicResource SemiColorText0}"
-                                Text="MikuLink" />
+                                Text="WS-VPN" />
                             <TextBlock
                                 FontSize="8.5"
                                 FontWeight="SemiBold"
